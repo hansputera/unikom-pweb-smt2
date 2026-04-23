@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan DOM with calc</title>
+
+    <style>
+        * {
+            font-family: sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        table {
+            width: 50%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+            input[type="number"], input[type="text"] {
+                width: 100%;
+                padding: 8px;
+                box-sizing: border-box;
+            }
+    </style>
+</head>
+<body>
+    <h2>
+        Form dengan perhitungan menggunakan DOM dan calc
+    </h2>
+
+    <hr />
+    <p>
+        Pilih barang:
+    </p>
+
+    <table>
+        <tr>
+            <td colspan="2"><hr /></td>
+        </tr>
+
+        <tr>
+            <td>Nama Barang</td>
+            <td>Jumlah</td>
+        </tr>
+
+        <tr>
+            <td colspan="2"><hr /></td>
+        </tr>
+        <tr>
+            <td>
+                <input type="checkbox" name="hp" id="hp" value="500000000" />
+                <label for="hp">HP (Rp. 500.000.000)</label>
+            </td>
+            <td>
+                <input type="number" name="jumlah_hp" id="jumlah_hp" min="0" value="0" />
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <input type="checkbox" name="laptop" id="laptop" value="52000000" />
+                <label for="laptop">Laptop (Rp. 52.000.000)</label>
+            </td>
+            <td>
+                <input type="number" name="jumlah_laptop" id="jumlah_laptop" min="0" value="0" />
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <input type="checkbox" name="tablet" id="tablet" value="50000000" />
+                <label for="tablet">Tablet (Rp. 50.000.000)</label>
+            </td>
+            <td>
+                <input type="number" name="jumlah_tablet" id="jumlah_tablet" min="0" value="0" />
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <!-- button -->
+                <button onclick="calculateTotal()">Hitung Total</button>
+            </td>
+            <td>
+                <input type="text" name="total" id="total" value="0" readonly />
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <p>
+                    Total Harga:
+                </p>
+                <input type="text" name="total_harga" id="total_harga" value="0" readonly />
+            </td>
+        </tr>
+    </table>
+    <script>
+        function calculateTotal() {
+            const hp = document.getElementById('hp');
+            const laptop = document.getElementById('laptop');
+            const tablet = document.getElementById('tablet');
+
+            let totalHarga = 0;
+            let totalBarang = 0;
+
+            if (hp.checked) {
+                totalHarga += parseInt(hp.value) * parseInt(document.getElementById('jumlah_hp').value);
+                console.log(hp);
+                totalBarang += parseInt(document.getElementById('jumlah_hp').value);
+            }
+
+            if (laptop.checked) {
+                totalHarga += parseInt(laptop.value) * parseInt(document.getElementById('jumlah_laptop').value);
+                totalBarang += parseInt(document.getElementById('jumlah_laptop').value);
+            }
+
+            if (tablet.checked) {
+                totalHarga += parseInt(tablet.value) * parseInt(document.getElementById('jumlah_tablet').value);
+                totalBarang += parseInt(document.getElementById('jumlah_tablet').value);
+            }
+
+            document.getElementById('total').value = totalBarang;
+            document.getElementById('total_harga').value = totalHarga;
+        }
+    </script>
+</body>
+</html>

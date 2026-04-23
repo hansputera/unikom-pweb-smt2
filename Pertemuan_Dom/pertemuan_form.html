@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validasi</title>
+
+    <style>
+        * {
+            font-family: sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .login {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .login div {
+            margin-bottom: 15px;
+        }
+
+        .login label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .login input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            font-size: 20px;
+        }
+
+        .login button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>
+        Form Pendaftaran Pertemuan DOM
+    </h2>
+
+    <div class="login">
+        <form action="#" method="post">
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username">
+            </div>
+            <div>
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" name="nama">
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+            </div>
+            <div>
+                <button type="submit">Daftar</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.querySelector('.login form');
+
+        if (form) {
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                const username = document.getElementById('username').value;
+                const nama = document.getElementById('nama').value;
+                const email = document.getElementById('email').value;
+
+                if (username && nama && email) {
+                    alert(`Pendaftaran berhasil!\nUsername: ${username}\nNama Lengkap: ${nama}\nEmail: ${email}`);
+                    form.reset();
+                } else {
+                    alert('Anda harus mengisi semua data dengan lengkap!');
+                }
+            })
+        }
+    </script>
+</body>
+</html>
