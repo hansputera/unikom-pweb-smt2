@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        PWEB2 UTS - 10125905 SOAL 2
+    </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: serif;
+        }
+
+        .atas {
+            text-align: center;
+        }
+
+        .atas p {
+            margin-top: 10px;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            margin-top: 20px;
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .isi {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .isi > p {
+            text-align: center;
+        }
+
+        .isi .intinya {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .isi .intinya .item {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            margin-top: 20px;
+            width: 40%;
+        }
+
+        .isi .intinya .item .product {
+            text-align: left;
+            width: 70%;
+        }
+
+        .isi .intinya .item .product p {
+            text-align: left;
+        }
+
+        .isi .intinya .item input {
+            width: 50px;
+            height: 30px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .isi .intinya .item.anu input {
+            width: 30%;
+            margin-left: 10px;
+        }
+
+        .isi .intinya .item.anu p:nth-child(2) {
+            margin-top: 5px;
+        }
+        
+        hr.garistengah {
+            margin-top: 15px;
+            width: 50%;
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .actions {
+            text-align: center;
+            align-items: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .actions button {
+            padding: 10px 20px;
+        }
+
+        .diskon_text {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .hijau {
+            color: green;
+        }
+        
+        .merah {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="atas">
+        <h1>PEMESANAN HIDANGAN</h1>
+        <p>Hello, 10125905 - HANIF DWY PUTRA S.</p>
+        <hr />
+        <p>Pilih Hidangan</p>
+        <hr class="garistengah" />
+    </div>
+    <div class="menu">
+        <div class="col">
+            <p>Nama</p>
+        </div>
+        <div class="col">
+            <p>Jumlah</p>
+        </div>
+    </div>
+    <hr class="garistengah" />
+    <div class="isi">
+        <p>Makanan</p>
+        <div class="intinya">
+            <div class="item">
+                <div class="product" id="ayam_bakar_nasi" price="21000">
+                    <p>Ayam Bakar Nasi</p>
+                    <p>Rp. 21.000</p>
+                </div>
+                <input type="number" name="ayam_bakar_nasi" id="ayam_bakar_nasi" min="0" value="0" />
+            </div>
+            <div class="item">
+                <div class="product" id="ayam_bakar_lengkap" price="25000">
+                    <p>Ayam Bakar Lengkap Tahu Tempe</p>
+                    <p>Rp. 25.000</p>
+                </div>
+                <input type="number" name="ayam_bakar_lengkap" id="ayam_bakar_lengkap" min="0" value="0" />
+            </div>
+            <div class="item">
+                <div class="product" id="ayam_geprek_nasi" price="22000">
+                    <p>Ayam Geprek Nasi</p>
+                    <p>Rp. 22.000</p>
+                </div>
+                <input type="number" name="ayam_geprek_nasi" id="ayam_geprek_nasi" min="0" value="0" />
+            </div>
+            <div class="item">
+                <div class="product" id="ayam_geprek_lengkap" price="26000">
+                    <p>Ayam Geprek Lengkap Tahu Tempe</p>
+                    <p>Rp. 26.000</p>
+                </div>
+                <input type="number" name="ayam_geprek_lengkap" id="ayam_geprek_lengkap" min="0" value="0" />
+            </div>
+        </div>
+    </div>
+    <hr class="garistengah" />
+    <div class="isi">
+        <p>Minuman</p>
+        <div class="intinya">
+            <div class="item">
+                <div class="product" id="es_jeruk" price="8000">
+                    <p>Es Jeruk</p>
+                    <p>Rp. 8.000</p>
+                </div>
+                <input type="number" name="es_jeruk" id="es_jeruk" min="0" value="0" />
+            </div>
+            <div class="item">
+                <div class="product" id="es_teh_manis" price="5000">
+                    <p>Es Teh Manis</p>
+                    <p>Rp. 5.000</p>
+                </div>
+                <input type="number" name="es_teh_manis" id="es_teh_manis" min="0" value="0" />
+            </div>
+            <div class="item">
+                <div class="product" id="es_kopi_susu" price="15000">
+                    <p>Es Kopi Susu</p>
+                    <p>Rp. 15.000</p>
+                </div>
+                <input type="number" name="es_kopi_susu" id="es_kopi_susu" min="0" value="0" />
+            </div>
+        </div>
+    </div>
+    <hr class="garistengah" />
+    <div class="isi">
+        <div class="intinya">
+            <div class="item anu">
+                <div class="product">
+                    <p>Subtotal</p>
+                </div>
+                <p>Rp.</p>
+                <input type="number" name="subtotal" id="subtotal" readonly min="0" value="0" />
+            </div>
+        </div>
+    </div>
+    <hr class="garistengah" />
+    <div class="isi">
+        <div class="intinya">
+            <div class="item anu">
+                <div class="product">
+                    <p>Kode Voucher</p>
+                </div>
+                <input type="text" name="diskon" id="diskon" />
+            </div>
+        </div>
+    </div>
+    <hr class="garistengah" />
+    <div class="isi">
+        <div class="intinya">
+            <div class="item anu">
+                <div class="product">
+                    <p>Jumlah Tagihan</p>
+                </div>
+                <p>Rp.</p>
+                <input type="number" name="total" id="total" readonly min="0" value="0" />
+            </div>
+            <p class="diskon_text" hidden>
+                Anda telah menghemat Rp. <span id="diskon_value">0</span> dengan menggunakan kode voucher!
+            </p>
+        </div>
+    </div>
+    <hr class="garistengah" />
+    <div class="actions">
+        <button id="proses">
+            Proses
+        </button>
+        <button id="reset">
+            Reset
+        </button>
+    </div>
+    <script src="./10125905_SOAL2.js"></script>
+</body>
+</html>
